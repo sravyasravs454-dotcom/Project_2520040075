@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Campus Navigation Assistant</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="background-animation"></div>
+
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1>🏛️ Campus Navigation Assistant</h1>
+                <p>Intelligent Indoor Navigation System</p>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Search Panel -->
+            <section class="search-panel glass">
+                <h2>Find Your Route</h2>
+
+                <div class="form-group">
+                    <label for="source">📍 Current Location</label>
+                    <select id="source" class="input-field">
+                        <option value="">Select starting location...</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="destination">🎯 Destination</label>
+                    <select id="destination" class="input-field">
+                        <option value="">Select destination...</option>
+                    </select>
+                </div>
+
+                <button id="findRouteBtn" class="btn btn-primary">
+                    <span class="btn-text">Find Routes</span>
+                    <span class="btn-loader" style="display: none;">⏳ Searching...</span>
+                </button>
+
+                <div id="errorMessage" class="error-message" style="display: none;"></div>
+            </section>
+
+            <!-- Results Section -->
+            <section id="resultsSection" class="results-section" style="display: none;">
+                <!-- Best Route Card -->
+                <div class="route-card best-route">
+                    <div class="route-badge">✨ Best Route</div>
+                    <div class="route-content">
+                        <div class="route-stat">
+                            <span class="stat-label">Distance</span>
+                            <span class="stat-value" id="bestDistance">0</span>
+                            <span class="stat-unit">units</span>
+                        </div>
+                        <div class="route-stat">
+                            <span class="stat-label">Time</span>
+                            <span class="stat-value" id="bestTime">0</span>
+                            <span class="stat-unit">sec</span>
+                        </div>
+                        <div class="route-stat">
+                            <span class="stat-label">Stairs</span>
+                            <span class="stat-value" id="bestStairs">0</span>
+                            <span class="stat-unit">uses</span>
+                        </div>
+                    </div>
+                    <button class="btn btn-secondary" onclick="toggleRoute('best')">View Details</button>
+                    <div id="bestDetails" class="route-details" style="display: none;">
+                        <p id="bestPath"></p>
+                        <div id="bestTransitions" class="transitions-info"></div>
+                    </div>
+                </div>
+
+                <!-- Alternate Routes -->
+                <div id="alternateRoutesContainer" class="alternate-routes-container"></div>
+
+                <!-- Worst Route Card -->
+                <div id="worstRouteCard" class="route-card worst-route" style="display: none;">
+                    <div class="route-badge">⚠️ Longest Route</div>
+                    <div class="route-content">
+                        <div class="route-stat">
+                            <span class="stat-label">Distance</span>
+                            <span class="stat-value" id="worstDistance">0</span>
+                            <span class="stat-unit">units</span>
+                        </div>
+                        <div class="route-stat">
+                            <span class="stat-label">Time</span>
+                            <span class="stat-value" id="worstTime">0</span>
+                            <span class="stat-unit">sec</span>
+                        </div>
+                    </div>
+                    <button class="btn btn-secondary" onclick="toggleRoute('worst')">View Details</button>
+                    <div id="worstDetails" class="route-details" style="display: none;">
+                        <p id="worstPath"></p>
+                    </div>
+                </div>
+
+                <!-- Visualization -->
+                <div class="visualization-container glass">
+                    <h3>📊 Route Visualization</h3>
+                    <svg id="mapVisualization" class="map-svg"></svg>
+                </div>
+            </section>
+
+            <!-- Info Panel -->
+            <section class="info-panel glass">
+                <h3>ℹ️ How It Works</h3>
+                <ul>
+                    <li><strong>A* Algorithm:</strong> Uses intelligent heuristics to find the shortest path</li>
+                    <li><strong>Multiple Routes:</strong> Discover different path options to your destination</li>
+                    <li><strong>Smart Staircases:</strong> Automatically calculates optimal staircase usage</li>
+                    <li><strong>Time Estimates:</strong> Get realistic walking time predictions</li>
+                </ul>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>&copy; 2024 Intelligent Campus Navigation | Built with A* Algorithm</p>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+    <script src="{{ url_for('static', filename='campus_map.js') }}"></script>
+</body>
+</html>
